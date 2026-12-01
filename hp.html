@@ -13,8 +13,13 @@
 <!--
   ============================================================
   仮設定（公開前に差し替え・確認するもの）
-  - 写真：class="st-photo" の枠すべて。中の文字を消して <img src="..." alt="..."> を入れてください
+  - 写真：images/ フォルダの14枚を使用。名札・書類の名前はぼかし済み、撮影情報（位置情報など）は削除済み
+    ・写っている方全員に、HP掲載の了承をとる
+    ・「専任教員6名」の写真（teachers.jpg）が言語聴覚学科の6名で合っているか
+    ・卒業生の写真の壁（visit-*.jpg）に、卒業生以外の方が写っていないか
+  - 写真の枠が残っているのは「先輩に聞きました」の3名分のみ（class="st-photo" の中の文字を消して <img> を入れる）
   - 先輩の声：3名分（本人の言葉・写真・同意書）
+  - 卒業生の言葉：卒業生の写真の下にある一言（visit-quote.jpg に写っている卒業生ご本人の言葉が理想）
   - 学費：保護者の方へ「初年度納入金」（進学サイト掲載の150万円を仮置き）
   - オープンキャンパスの体験メニュー（例として4つ）
   - よくある質問「アルバイト」の答え
@@ -152,6 +157,40 @@ button{font:inherit;color:inherit}
 .st-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .st-photoband{position:relative;height:clamp(260px,44vw,560px);overflow:hidden;border-radius:0}
 .st-photoband .st-photo{position:absolute;inset:-14% 0;border-radius:0;will-change:transform}
+
+/* photos: 色数を抑えるため、写真はすべて少しだけ彩度を落とす */
+.st-photo img{z-index:1}
+.st-photo img,.st-teamphoto img,.st-stepphoto img,.st-resphoto img,.st-parphoto img,.st-wall-grid img{filter:saturate(.86)}
+.st-teamphoto,.st-stepphoto,.st-resphoto,.st-parphoto,.st-wall-grid figure{margin:0}
+.st-teamphoto img,.st-stepphoto img,.st-resphoto img,.st-parphoto img{width:100%;height:auto;object-fit:cover;background:var(--rule)}
+.st-teamphoto figcaption,.st-resphoto figcaption,.st-parphoto figcaption{margin-top:10px;font-size:13px;line-height:1.7;color:var(--stone)}
+.st-teamphoto{margin-top:clamp(32px,4.5vw,56px)}
+.st-teamphoto img{aspect-ratio:4/3;border-radius:20px;object-position:42% 50%}
+@media (min-width:600px){.st-teamphoto img{aspect-ratio:2/1;object-position:46% 90%}}
+@media (min-width:900px){
+  .st-teamphoto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:28px;align-items:end}
+  .st-teamphoto figcaption{order:-1;margin:0 0 6px;font-family:var(--f-hand);font-weight:600;font-size:21px;line-height:1.6;color:var(--ink)}
+}
+.st-stepphoto{margin-top:22px;max-width:380px}
+.st-stepphoto img{aspect-ratio:4/3;border-radius:14px}
+.st-resphoto{margin-top:clamp(40px,5vw,64px)}
+.st-resphoto img{aspect-ratio:2/1;border-radius:20px;object-position:50% 100%;background:rgba(255,255,255,.08)}
+.st-resphoto figcaption{color:rgba(238,241,244,.72)}
+@media (max-width:599px){.st-resphoto{margin-inline:-20px}.st-resphoto img{border-radius:0}.st-resphoto figcaption{padding-inline:20px}}
+.st-parphoto{margin-top:28px}
+.st-parphoto img{aspect-ratio:16/10;border-radius:16px;object-position:50% 40%}
+.st-wall{padding-top:clamp(64px,8vw,112px)}
+.st-wall .st-h3{font-size:clamp(24px,2.8vw,36px)}
+.st-wall-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:calc(50vw - 24px);gap:8px;grid-auto-flow:dense;margin-top:28px}
+@media (min-width:600px){.st-wall-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(130px,17vw,250px);gap:12px}}
+.st-wall-grid figure{position:relative;overflow:hidden;border-radius:12px;background:var(--paper2)}
+.st-wall-grid .w-tall{grid-row:span 2}
+.st-wall-grid .w-wide{grid-column:span 2}
+.st-wall-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 見えた写真から、下から上へ開く（figure 自体は切り抜かない：IntersectionObserver が面積0と判定するため） */
+.st-js .st-wall-grid figure{background:transparent}
+.st-js .st-wall-grid img{clip-path:inset(100% 0 0 0);transform:scale(1.1);transition:clip-path 1s cubic-bezier(.2,.8,.2,1),transform 1.5s cubic-bezier(.2,.8,.2,1);transition-delay:inherit}
+.st-js .st-wall-grid figure.is-in img{clip-path:inset(0 0 0 0);transform:none}
 
 /* work */
 .st-work-grid{display:grid;gap:36px}
@@ -533,8 +572,8 @@ button{font:inherit;color:inherit}
   </nav>
 
   <!-- 写真（全幅） -->
-  <div class="st-photoband" aria-hidden="true">
-    <div class="st-photo" data-parallax><span>写真：演習で学生に声をかける先生<span class="st-kari">仮</span></span></div>
+  <div class="st-photoband">
+    <div class="st-photo" data-parallax><img src="images/hallway.jpg" alt="「言語聴覚学科」の札を持って手を振る先生と学生" style="object-position:50% 64%" decoding="async"></div>
   </div>
 
   <!-- ② 仕事 -->
@@ -647,6 +686,10 @@ button{font:inherit;color:inherit}
     <div class="st-wrap">
       <h2 class="st-h2" id="st-teach-h">6人の先生が、全員で、全員を見る。</h2>
       <p class="st-lead">担任ひとりに任せるのではなく、専任教員6名の全員が、学生一人ひとりの成長を見ています。授業で、実技で、実習で。6人分の目があるから、小さなつまずきにも早く気づけます。</p>
+      <figure class="st-teamphoto">
+        <img src="images/teachers.jpg" alt="「入学おめでとう」と描かれた黒板の前で、手を広げて笑う専任教員6名" loading="lazy" decoding="async">
+        <figcaption>言語聴覚学科の専任教員6名</figcaption>
+      </figure>
       <div class="st-teach-grid" style="margin-top:clamp(24px,4vw,56px)">
         <div class="st-orbit-box">
           <svg class="st-orbit" id="st-orbit" viewBox="0 0 440 400" role="img" aria-label="6人の教員が中央の学生を囲み、指導録、実技試験、実習先との連携、国家試験までの伴走でつながる図">
@@ -676,6 +719,7 @@ button{font:inherit;color:inherit}
             <span class="when">毎年4月　実習指導者会議</span>
             <h3 class="st-h3">実習先とも、顔を合わせて</h3>
             <p>実習先の指導者と先生たちが集まる会議を、毎年4月に開いています。実習の前には、指導録の内容を実習先の指導者にも伝えます。</p>
+            <figure class="st-stepphoto"><img src="images/practicum-visit.jpg" alt="ユニフォーム姿の学生4人と先生。検査の手引きや教科書を手にしている" loading="lazy" decoding="async"></figure>
           </div>
           <div class="st-step" data-step="4">
             <span class="when">4月　2・3年生合同模試　／　2月　国家試験壮行会</span>
@@ -685,6 +729,7 @@ button{font:inherit;color:inherit}
           <div class="st-strict">
             <h3 class="st-h3">ときに厳しく、ときにやさしく。</h3>
             <p class="st-p">目標は、患者さんの前に立てる言語聴覚士になってもらうこと。そのために、ときには厳しいことも伝えます。そして、同じだけ近くで支えます。</p>
+            <figure class="st-stepphoto"><img src="images/cranes.jpg" alt="職員室で千羽鶴を広げる先生たち" loading="lazy" decoding="async"></figure>
           </div>
         </div>
       </div>
@@ -700,6 +745,10 @@ button{font:inherit;color:inherit}
         <div class="st-big-cap"><strong>国家試験合格率（2025年度）</strong><span>全国平均は66.4%</span></div>
       </div>
       <p class="st-res-lead">言語聴覚士の国家試験は、リハビリ系の国家資格の中でも合格率が低い試験です。本学科は過去5年、毎年全国平均を上回っています。</p>
+      <figure class="st-resphoto">
+        <img src="images/graduation.jpg" alt="「祝 卒業」と描かれた黒板の前で、卒業証書を掲げる19期生と先生たち" loading="lazy" decoding="async">
+        <figcaption>2025年度に卒業した19期生。国家試験合格率100%の学年です。</figcaption>
+      </figure>
       <div class="st-chart-box" id="st-chart-box">
         <h3 class="st-h3">5年連続で、全国平均を上回る</h3>
         <svg class="st-chart" id="st-chart" viewBox="0 0 800 360" role="img" aria-label="国家試験合格率の推移。本校は2021年度から2025年度まで87.5%、93%、91%、92%、100%。全国平均は75.0%、67.4%、72.4%、72.9%、66.4%。"></svg>
@@ -775,9 +824,21 @@ button{font:inherit;color:inherit}
         </div>
       </div>
     </div>
+    <div class="st-wrap st-wall">
+      <h3 class="st-h3">卒業してからも、こんな顔で会っています。</h3>
+      <div class="st-wall-grid">
+        <figure class="w-tall"><img src="images/visit-baby.jpg" alt="教室で、赤ちゃんを抱いた卒業生と先生たち" style="object-position:50% 52%" loading="lazy" decoding="async"></figure>
+        <figure class="w-wide"><img src="images/visit-gift.jpg" alt="お土産を前に笑う卒業生と先生" style="object-position:50% 40%" loading="lazy" decoding="async"></figure>
+        <figure class="w-tall"><img src="images/visit-id.jpg" alt="病院の名札を手に、こちらへ差し出す卒業生2人" style="object-position:50% 45%" loading="lazy" decoding="async"></figure>
+        <figure><img src="images/visit-baby2.jpg" alt="赤ちゃんを抱いて椅子に座る卒業生" style="object-position:50% 55%" loading="lazy" decoding="async"></figure>
+        <figure><img src="images/visit-gift2.jpg" alt="北海道のお土産を手に笑う卒業生と先生" style="object-position:50% 62%" loading="lazy" decoding="async"></figure>
+        <figure class="w-wide"><img src="images/visit-hospital.jpg" alt="病院のユニフォーム姿の3人と先生のセルフィー" style="object-position:50% 35%" loading="lazy" decoding="async"></figure>
+        <figure class="w-wide"><img src="images/visit-party.jpg" alt="お祝いの席で笑顔を見せる卒業生と先生" style="object-position:50% 38%" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
     <div class="st-wrap st-life-after">
       <figure class="st-life-quote" style="margin:0">
-        <div class="st-photo"><span>写真：卒業生が学校を訪ねたときの一枚<span class="st-kari">仮</span></span></div>
+        <div class="st-photo"><img src="images/visit-quote.jpg" alt="お土産を手にした卒業生と先生たち" style="object-position:50% 45%" loading="lazy" decoding="async"></div>
         <div>
           <blockquote>「［卒業生の言葉：なぜ学校に帰ってくるのか］」</blockquote>
           <figcaption>［名前］さん（［卒業年］卒／［勤務先の種類］）<span class="st-kari">仮</span></figcaption>
@@ -823,12 +884,16 @@ button{font:inherit;color:inherit}
       <div class="st-par-head">
         <h2 class="st-h2" id="st-par-h">保護者の方へ</h2>
         <p class="st-p">お子さまの進路を一緒に考えるとき、気になるのは「資格が取れるか」「仕事に就けるか」「つまずいたときに支えてもらえるか」ではないでしょうか。私たちの取り組みをお伝えします。</p>
+        <figure class="st-parphoto">
+          <img src="images/scholarship.jpg" alt="奨学金の目録を手にした在校生と先生たち" loading="lazy" decoding="async">
+          <figcaption>学院独自の大浜方栄奨学金を受けた在校生と先生たち（2025年度）</figcaption>
+        </figure>
       </div>
       <ul class="st-par-list">
         <li><h3 class="st-h3">3年で国家資格を取り、現場へ。</h3><p>3年制のため、4年制の大学より1年早く働き始められます。2025年度は国家試験合格率100%（全国平均66.4%）、就職率100%でした。国家試験の合格率は、過去5年すべての年で全国平均を上回っています。</p></li>
         <li><h3 class="st-h3">必要とされている仕事です。</h3><p>2025年度、学院には言語聴覚士の求人が1,074名分届きました。卒業生の多くが、県内の病院や施設で働いています。</p></li>
         <li><h3 class="st-h3">万一のときも、ひとりにしません。</h3><p>国家試験に合格できなかった場合は、聴講生として翌年の直前対策（特別講義・模擬試験など）に参加できます。受験料や実費を除き、学費はかかりません。学生生活の悩みは、おもと会の専門スタッフに無料で相談できます。</p></li>
-        <li><h3 class="st-h3">学費と支援制度</h3><p>初年度納入金は<strong>150万円</strong><span class="st-kari">仮</span>です。高等教育の修学支援新制度（授業料の減免と給付型奨学金）、日本学生支援機構の奨学金、学院独自の奨学金をご利用いただけます。</p></li>
+        <li><h3 class="st-h3">学費と支援制度</h3><p>初年度納入金は<strong>150万円</strong><span class="st-kari">仮</span>です。高等教育の修学支援新制度（授業料の減免と給付型奨学金）、日本学生支援機構の奨学金、学院独自の奨学金をご利用いただけます。そのひとつ「大浜方栄奨学金」は、人物・学業成績ともに優秀な学生に、月額2万円を1年間支給します。</p></li>
         <li><h3 class="st-h3">教育の質を、外からも確かめています。</h3><p>文部科学大臣認定の「職業実践専門課程」です。第三者機関による教育評価も受けています。</p></li>
       </ul>
     </div>
@@ -1284,7 +1349,26 @@ button{font:inherit;color:inherit}
     once.observe($('#st-chart-box'));
     once.observe($('#st-bar'));
     once.observe(mini);
+  }
+
+  /* ---------- 卒業生の写真：見えたものから順に開く ---------- */
+  var tiles = $$('.st-wall-grid figure');
+  if ('IntersectionObserver' in window && !reduce){
+    var tileIO = new IntersectionObserver(function(es){
+      var k = 0;
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        tileIO.unobserve(e.target);
+        e.target.style.transitionDelay = (k++ * 120) + 'ms';
+        e.target.classList.add('is-in');
+      });
+    }, {threshold: .15, rootMargin: '0px 0px -6% 0px'});
+    tiles.forEach(function(t){ tileIO.observe(t); });
   } else {
+    tiles.forEach(function(t){ t.classList.add('is-in'); });
+  }
+
+  if (!('IntersectionObserver' in window)){
     $('#st-chart-box').classList.add('is-drawn');
     $('#st-bar').classList.add('is-shown');
     mini.classList.add('is-in');
